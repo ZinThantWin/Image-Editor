@@ -2535,7 +2535,6 @@ class ProImageEditorState extends State<ProImageEditor>
                     builder: (context, constraints) {
                       sizesManager.editorSize = constraints.biggest;
                       return Scaffold(
-                        backgroundColor: mainEditorConfigs.style.background,
                         resizeToAvoidBottomInset: false,
                         appBar: _buildAppBar(),
                         body: _buildBody(),
@@ -2655,7 +2654,14 @@ class ProImageEditorState extends State<ProImageEditor>
                       _rebuildController.stream,
                       _buildInteractiveContent(),
                     ) ??
-                    _buildInteractiveContent(),
+                    Container(
+                      decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [Colors.green, Colors.red])),
+                      child: _buildInteractiveContent(),
+                    ),
               ),
             );
     });
